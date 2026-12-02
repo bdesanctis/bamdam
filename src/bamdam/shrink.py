@@ -118,6 +118,7 @@ def write_shortened_lca(original_lca_path,short_lca_path,upto,mincount,exclude_t
                 if newreadname == oldreadname:
                     print("Error: You have duplicate entries in your LCA file, for example " + newreadname + ". You should fix this and re-run bamdam. Here is a suggested fix: awk '!seen[$0]++' input_lca > deduplicated_lca")
                     sys.exit(1)
+                oldreadname = newreadname
                 if upto in line: 
                     entry = line.strip().split('\t')
                     if len(entry) > 1:  
