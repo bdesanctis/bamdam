@@ -19,7 +19,7 @@ def run_extract(args):
     lca_file_type = utils.find_lca_type(args.in_lca)
     if(lca_file_type == "metadmg"):
         print("Error: It looks like you're trying to run bamdam extract with a metaDMG-style lca file. Please use an ngsLCA-style lca file.")
-        sys.exit()
+        sys.exit(1)
     extract_reads(args.in_lca, args.in_bam, args.out_bam, formatted_tax, args.only_top_ref, args.only_top_alignment)
 
 

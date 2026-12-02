@@ -102,7 +102,7 @@ def find_lca_type(original_lca_path):
             firstline = next(file)
         except StopIteration:
             print("\nError: LCA file contains no data lines after header.")
-            sys.exit()
+            sys.exit(1)
         line = firstline.split('\t')
         # line[1] is the first tax id in an ngslca-style format, and the full read in metadmg-style format.
         if ":" in line[1]:
@@ -111,7 +111,7 @@ def find_lca_type(original_lca_path):
             filetype = "metadmg"
         if filetype!= "ngslca" and filetype!= "metadmg":
             print("\n Error: Your input lca file doesn't look like it's in lca file format")
-            sys.exit()
+            sys.exit(1)
 
     return filetype
 
