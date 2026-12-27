@@ -57,6 +57,8 @@ def write_shortened_lca(original_lca_path,short_lca_path,upto,mincount,exclude_t
 
     print("\nWriting a filtered lca file...")
 
+    exclude_tax = set(exclude_tax)
+
     lcaheaderlines = 0
     with open(original_lca_path, 'r') as lcafile:
         for lcaline in lcafile:
@@ -81,8 +83,7 @@ def write_shortened_lca(original_lca_path,short_lca_path,upto,mincount,exclude_t
                     if exclude_tax:
                         # go check if you need to skip this line
                         taxidd = fields[0].split(":")[0].strip("'").strip('"')
-                        matching_tax = [keyword for keyword in exclude_tax if taxidd == keyword]
-                        if len(matching_tax)>0:
+                        if taxidd in exclude_tax:
                             continue # this only checks the node the read is actually assigned to 
                         # note! we are skipping keywords BEFORE aggregation, which happens later. so you might still end up with a family-level line if you
                         # specified that family in the "exclude tax" list, for example if there was a species in the sample which was not itself in your "exclude tax" list
@@ -101,7 +102,7 @@ def write_shortened_lca(original_lca_path,short_lca_path,upto,mincount,exclude_t
                                 keepgoing = False
                             field +=1 
 
-    goodnodes = [key for key, count in number_counts.items() if count >= mincount]
+    goodnodes = {key for key, count in number_counts.items() if count >= mincount}
     # these are the nodes that have at least the min count of reads assigned to them (or below them), and which are at most upto
 
     # pass 2: rewrite lines into a new lca file that pass the filter
@@ -127,8 +128,7 @@ def write_shortened_lca(original_lca_path,short_lca_path,upto,mincount,exclude_t
                             fields = entry[6].split(';')
                         if exclude_tax:
                             # go check if you need to skip this line
-                            matching_tax = [keyword for keyword in exclude_tax if fields[0].split(":")[0].strip("'").strip('"') == keyword]
-                            if len(matching_tax)>0:
+                            if fields[0].split(":")[0].strip("'").strip('"') in exclude_tax:
                                 continue # this only checks the node the read is actually assigned to 
                         for field in fields:
                             number = field.split(':')[0].strip("'").strip('"') # metadmg lca files can have quotation marks everywhere
