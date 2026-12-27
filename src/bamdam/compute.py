@@ -27,7 +27,7 @@ def run_compute(args):
     lca_file_type = utils.find_lca_type(args.in_lca)
     if(lca_file_type == "metadmg"):
         print("Error: It looks like you're trying to run bamdam compute with a metaDMG-style lca file. Please use an ngsLCA-style lca file. Bamdam shrink can automatically convert it for you.")
-        sys.exit()
+        sys.exit(1)
     nodedata, pmds_in_bam = gather_subs_and_kmers(args.in_bam, args.in_lca, kn=args.k, upto=args.upto, mode=args.mode, stranded=args.stranded, show_progress=args.show_progress, cpg_split=args.udg)
     parse_and_write_node_data(nodedata, args.out_tsv, args.out_subs, args.stranded, pmds_in_bam, args.mode, cpg_split=args.udg) 
     if args.plotdupdust:
@@ -658,7 +658,7 @@ def plotdupdust(tsv_path, plot_path):
     
     if not matplotlib_imported:
         print("Error: couldn't import matplotlib.")
-        sys.exit()
+        sys.exit(1)
 
     genera = []
     duplicities = []

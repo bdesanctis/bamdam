@@ -14,6 +14,7 @@ import os
 import hyperloglog
 import subprocess
 from functools import lru_cache
+from importlib.metadata import version, PackageNotFoundError
 try: # optional library for progress bars 
     from tqdm import tqdm
     tqdm_imported = True
@@ -38,6 +39,11 @@ def main():
     # Initialize
     parser = argparse.ArgumentParser(
         description="Bamdam processes ancient metagenomic bam and lca files. Type bamdam [command] -h for more detailed help regarding a specific command.")
+    try:
+        bamdam_version = version("bamdam")
+    except PackageNotFoundError:
+        bamdam_version = "unknown"
+    parser.add_argument("--version", action="version", version=f"bamdam {bamdam_version}")
     
     subparsers = parser.add_subparsers(dest="command", required=True)
 
