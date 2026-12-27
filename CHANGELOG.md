@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.5.0](https://github.com/bdesanctis/bamdam/compare/v0.4.3...v0.5.0) (2026-12-27)
+
+
+### Features
+
+* add --version ([770ff04](https://github.com/bdesanctis/bamdam/commit/770ff04e29f4405aefadb5ee5cd234ff9c64c5bd))
+
+
+### Bug Fixes
+
+* count the final read in compute and correct PMD column order (fixes [#19](https://github.com/bdesanctis/bamdam/issues/19)) ([e250079](https://github.com/bdesanctis/bamdam/commit/e2500795f6f335f5fff3803ed784d366494e9670))
+* duplicate read check for shrink ([31336d0](https://github.com/bdesanctis/bamdam/commit/31336d0f2c936b07928389cffea7bf0395faf8b5))
+* exit status, duplicate check, and --version ([39a275d](https://github.com/bdesanctis/bamdam/commit/39a275dc9b750c0b9af00aaa7d3b573358954369))
+* exit with status 1 ([0fbb02d](https://github.com/bdesanctis/bamdam/commit/0fbb02dcc70cfc6555c700f258e1b9a7841ee85b))
+
+
+### Performance Improvements
+
+* set lookups for the exclude list and goodnodes ([6737daf](https://github.com/bdesanctis/bamdam/commit/6737daf90b689c01eeab14e2f1000d5d40249bec))
+* set lookups for the exclude list and goodnodes ([455a4a8](https://github.com/bdesanctis/bamdam/commit/455a4a81d1c07704b79c2a7b16143529f6496105))
+
 ## [0.4.3](https://github.com/bdesanctis/bamdam/compare/v0.4.2...v0.4.3) (2026-01-02)
 
 
