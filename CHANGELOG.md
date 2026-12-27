@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/bdesanctis/bamdam/compare/v0.5.0...v0.5.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* pin hatchling so the pypi release check passes ([d582309](https://github.com/bdesanctis/bamdam/commit/d58230968b3602c2d530baddc8b31417119eb027))
+
 ## [0.5.0](https://github.com/bdesanctis/bamdam/compare/v0.4.3...v0.5.0) (2026-12-27)
 
 
