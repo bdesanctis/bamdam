@@ -105,8 +105,12 @@ def gather_subs_and_kmers(bamfile_path, lcafile_path, kn, upto, mode, stranded, 
     for _ in range(lcaheaderlines +1):
         currentlcaline = next(lcafile) 
 
-    for alignment in bamfile:
-        readname = alignment.query_name
+    while True:
+        alignment = next(bamfile, None) # None once the bam is finished, so the last read gets aggregated too
+        if alignment is None and oldreadname == "":
+            break # empty bam, nothing to aggregate
+        readname = alignment.query_name if alignment is not None else None
+        
         # find out if it's a new read. if so, you just finished the last read, so do a bunch of stuff for it. 
         # the first read will skip this if statement because of the second condition
         if readname != oldreadname and oldreadname != "":
@@ -307,6 +311,9 @@ def gather_subs_and_kmers(bamfile_path, lcafile_path, kn, upto, mode, stranded, 
                 node_data[node]['total_reads'] += 1
             # outside of the loop, we should update the unaggregated read count only for the actual node we hit, not all the ones on top
             node_data[nodestodumpinto[0]]['unaggregatedreads'] += 1
+            
+            if alignment is None:
+                break # that was the last read
 
             # move on to the next lca entry. re initialize a bunch of things here 
             oldreadname = readname
@@ -617,12 +624,12 @@ def parse_and_write_node_data(nodedata, tsv_path, subs_path, stranded, pmds_in_b
                     round(dp1, 4), round(dm1, 4), round(cpg_dp1, 4), round(noncpg_dp1, 4),
                     round(tn['meanlength'], 2), round(tn['ani'], 4), round(tn['avgreadgc'], 3), round(tn['avgrefgc'], 3), 
                     numuniquekmers, round(uniquekmersperread, 3), tn['total_alignments'],
-                    round(pd2, 3), round(pd4, 3), tn['unaggregatedreads'], tn['tax_path']]
+                    tn['unaggregatedreads'], round(pd2, 3), round(pd4, 3), tn['tax_path']]
             else:
                 row = [int(node), taxname, tn['total_reads'], round(duplicity, 3), round(tn['avgdust'], 2), 
                     round(dp1, 4), round(dm1, 4), 
                     round(tn['meanlength'], 2),  round(tn['ani'], 4), round(tn['avgreadgc'], 3),round(tn['avgrefgc'], 3), numuniquekmers, round(uniquekmersperread,3),tn['total_alignments'],
-                    round(pd2, 3), round(pd4, 3), tn['unaggregatedreads'], tn['tax_path']]
+                    tn['unaggregatedreads'], round(pd2, 3), round(pd4, 3), tn['tax_path']]
         else:
             if cpg_split:
                 row = [int(node), taxname, tn['total_reads'], round(duplicity, 2), round(tn['avgdust'], 2), 
